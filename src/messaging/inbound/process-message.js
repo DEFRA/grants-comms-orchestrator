@@ -1,6 +1,12 @@
 import { validateCommsRequest } from '@defra/grants-comms-publisher/validate'
 
-export const processInputMessage = async (metrics, message, logger, attributes, _sentTimestamp) => {
+export const processInputMessage = async (
+  metrics,
+  message,
+  logger,
+  attributes,
+  _sentTimestamp
+) => {
   await metrics.counter('comms-message-received')
   const { valid, errors, value } = validateCommsRequest(message)
   if (!valid) {

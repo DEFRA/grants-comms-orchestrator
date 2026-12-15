@@ -9,7 +9,13 @@ export async function configureAndStartMessaging(metrics) {
   const logger = createLogger()
   const onMessage = async (message, attributes, sentTimestamp) => {
     logger.info(attributes, 'Received incoming message')
-    await processInputMessage(metrics, message, logger, attributes, sentTimestamp)
+    await processInputMessage(
+      metrics,
+      message,
+      logger,
+      attributes,
+      sentTimestamp
+    )
   }
   inputMessageSubscriber = new SqsSubscriber({
     queueUrl: config.get('aws.sqs.commsEventsQueueUrl'),

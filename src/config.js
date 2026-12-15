@@ -81,7 +81,15 @@ export const config = convict({
             '*.eventData.sbi',
             '*.eventData.crn'
           ]
-        : ['req', 'res', 'responseTime', 'eventData.sbi', 'eventData.crn', '*.eventData.sbi', '*.eventData.crn']
+        : [
+            'req',
+            'res',
+            'responseTime',
+            'eventData.sbi',
+            'eventData.crn',
+            '*.eventData.sbi',
+            '*.eventData.crn'
+          ]
     }
   },
   mongo: {

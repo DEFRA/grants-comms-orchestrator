@@ -1,5 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { configureAndStartMessaging, stopMessageSubscriber } from './comms-event-queue-subscriber.js'
+import {
+  configureAndStartMessaging,
+  stopMessageSubscriber
+} from './comms-event-queue-subscriber.js'
 import { SqsSubscriber } from '@defra/grants-config-utils/sqs-subscriber'
 import { processInputMessage } from './process-message.js'
 

@@ -16,11 +16,22 @@ describe('processInputMessage', () => {
 
     validateCommsRequest.mockReturnValue({ valid: true, value })
 
-    await processInputMessage(metrics, message, logger, attributes, '2026-12-15T13:54:00Z')
+    await processInputMessage(
+      metrics,
+      message,
+      logger,
+      attributes,
+      '2026-12-15T13:54:00Z'
+    )
 
     expect(metrics.counter).toHaveBeenCalledWith('comms-message-received')
-    expect(metrics.counter).toHaveBeenCalledWith('comms-message-received-success')
-    expect(logger.info).toHaveBeenCalledWith({ event: value, attributes }, 'Received Comms event')
+    expect(metrics.counter).toHaveBeenCalledWith(
+      'comms-message-received-success'
+    )
+    expect(logger.info).toHaveBeenCalledWith(
+      { event: value, attributes },
+      'Received Comms event'
+    )
   })
 
   it('should throw error when invalid', async () => {
@@ -31,8 +42,20 @@ describe('processInputMessage', () => {
 
     validateCommsRequest.mockReturnValue({ valid: false, errors: 'some error' })
 
-    await expect(processInputMessage(metrics, message, logger, attributes, '2026-12-15T13:54:00Z')).rejects.toThrow('Invalid Comms event, cannot process: some error')
-    expect(metrics.counter).toHaveBeenCalledWith('comms-message-received-invalid')
-    expect(logger.error).toHaveBeenCalledWith('Invalid Comms event, cannot process: some error')
+    await expect(
+      processInputMessage(
+        metrics,
+        message,
+        logger,
+        attributes,
+        '2026-12-15T13:54:00Z'
+      )
+    ).rejects.toThrow('Invalid Comms event, cannot process: some error')
+    expect(metrics.counter).toHaveBeenCalledWith(
+      'comms-message-received-invalid'
+    )
+    expect(logger.error).toHaveBeenCalledWith(
+      'Invalid Comms event, cannot process: some error'
+    )
   })
 })
