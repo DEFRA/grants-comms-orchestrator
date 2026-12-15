@@ -72,8 +72,24 @@ export const config = convict({
       doc: 'Log paths to redact',
       format: Array,
       default: isProduction
-        ? ['req.headers.authorization', 'req.headers.cookie', 'res.headers']
-        : ['req', 'res', 'responseTime']
+        ? [
+            'req.headers.authorization',
+            'req.headers.cookie',
+            'res.headers',
+            'eventData.sbi',
+            'eventData.crn',
+            '*.eventData.sbi',
+            '*.eventData.crn'
+          ]
+        : [
+            'req',
+            'res',
+            'responseTime',
+            'eventData.sbi',
+            'eventData.crn',
+            '*.eventData.sbi',
+            '*.eventData.crn'
+          ]
     }
   },
   mongo: {
@@ -109,6 +125,29 @@ export const config = convict({
         default: null,
         nullable: true,
         env: 'MONGO_READ_PREFERENCE'
+      }
+    }
+  },
+  aws: {
+    endpointUrl: {
+      doc: 'AWS Endpoint URL used for LocalStack',
+      format: String,
+      nullable: true,
+      default: null,
+      env: 'AWS_ENDPOINT_URL'
+    },
+    region: {
+      doc: 'AWS Region',
+      format: String,
+      default: 'eu-west-2',
+      env: 'AWS_REGION'
+    },
+    sqs: {
+      commsEventsQueueUrl: {
+        doc: 'URL of the SQS queue to receive comms events from',
+        format: String,
+        default: '#',
+        env: 'COMMS_EVENTS_QUEUE_URL'
       }
     }
   },
