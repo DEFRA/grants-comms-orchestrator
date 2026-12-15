@@ -15,6 +15,11 @@ export const processInputMessage = async (
     throw new Error(`Invalid Comms event, cannot process: ${errors}`)
   }
 
-  logger.info({ event: value, attributes }, 'Received Comms event')
+  logger.info(
+    { event: value, attributes },
+    `Received Comms event: ${JSON.stringify(value)
+      .replace(/"sbi":\s*".*?"/g, '"sbi":"[REDACTED]"')
+      .replace(/"crn":\s*".*?"/g, '"crn":"[REDACTED]"')}`
+  )
   await metrics.counter('comms-message-received-success')
 }
