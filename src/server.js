@@ -10,6 +10,10 @@ import { failAction } from '#/common/helpers/fail-action.js'
 import { pulse } from '#/plugins/pulse.js'
 import { requestTracing } from '#/plugins/request-tracing.js'
 import { metrics } from '@defra/cdp-metrics'
+import {
+  configureAndStartMessaging,
+  stopMessageSubscriber
+} from '#/messaging/inbound/comms-event-queue-subscriber.js'
 
 export async function createServer() {
   const server = Hapi.server({
@@ -57,6 +61,14 @@ export async function createServer() {
     },
     router
   ])
+
+  server.events.on('start', async () => {
+    configureAndStartMessaging(server.metrics)
+  })
+
+  server.events.on('stop', async () => {
+    await stopMessageSubscriber()
+  })
 
   return server
 }
