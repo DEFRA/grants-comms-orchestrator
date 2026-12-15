@@ -39,7 +39,7 @@ services:
 
   ################################################################################
 
-  cdp-node-backend-template:
+  grants-comms-orchestrator:
     build:
       context: .
       target: development
