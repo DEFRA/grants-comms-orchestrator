@@ -30,7 +30,7 @@ describe('processInputMessage', () => {
     )
     expect(logger.info).toHaveBeenCalledWith(
       { event: value, attributes },
-      'Received Comms event'
+      'Received Comms event: {"eventData":{"sbi":"[REDACTED]","crn":"[REDACTED]"}}'
     )
   })
 
