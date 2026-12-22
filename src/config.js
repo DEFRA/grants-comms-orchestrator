@@ -142,12 +142,27 @@ export const config = convict({
       default: 'eu-west-2',
       env: 'AWS_REGION'
     },
+    sns: {
+      sfdRequestTopicArn: {
+        doc: 'ARN of the SNS topic to publish events to theSFD notify service',
+        format: String,
+        default:
+          'arn:aws:sns:eu-west-2:000000000000:gfr__sns__grants_comms_requests',
+        env: 'SFD_REQUEST_TOPIC_ARN'
+      }
+    },
     sqs: {
       commsEventsQueueUrl: {
         doc: 'URL of the SQS queue to receive comms events from',
         format: String,
         default: '#',
         env: 'COMMS_EVENTS_QUEUE_URL'
+      },
+      commsUpdatesQueueUrl: {
+        doc: 'URL of the SQS queue to receive comms updates (from SFD) from',
+        format: String,
+        default: '#',
+        env: 'SFD_COMMS_UPDATES_URL'
       }
     }
   },
