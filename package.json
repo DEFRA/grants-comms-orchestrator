@@ -53,12 +53,12 @@
     "pino-pretty": "13.2.0"
   },
   "devDependencies": {
-    "@vitest/coverage-v8": "4.1.11",
+    "@vitest/coverage-v8": "5.1.2",
     "eslint": "9.39.5",
     "husky": "9.1.7",
     "neostandard": "0.14.2",
     "prettier": "3.10.3",
-    "vitest": "4.1.11",
+    "vitest": "5.1.2",
     "vitest-fetch-mock": "0.4.5"
   },
   "overrides": {
